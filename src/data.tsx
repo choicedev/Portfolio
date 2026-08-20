@@ -6,7 +6,7 @@ export const experiences: Experience[] = [
     title: "Desenvolvedor Android Jr.",
     company: "Namoa Digital",
     link: "https://www.namoadigital.com/",
-    period: "Jul/2022 – Atual",
+    period: "Jul de 2022 - Ago de 2026 · 4 anos 2 meses",
     description: `
       Atuo no desenvolvimento e manutenção de aplicativos Android nativos com:
       ✔ Kotlin e Java seguindo boas práticas
@@ -23,7 +23,7 @@ export const experiences: Experience[] = [
     title: "Estágio Desenvolvedor Android",
     company: "MaxProcess",
     link: "https://maxprocess.com.br/index.php/pt/",
-    period: "Jun/2021 – Jun/2022",
+    period: "Jun de 2021 - Jun de 2022 · 1 ano 1 mês",
     description: `
       Desenvolvimento e manutenção de aplicativo Android com:
       ✔ Correção de bugs e novas features (Azure DevOps)
@@ -40,7 +40,7 @@ export const experiences: Experience[] = [
     title: "Auxiliar de T.I.",
     company: "Sanit Engenharia",
     link: "https://www.sanit.com.br/",
-    period: "Jan/2020 – Mai/2021",
+    period: "Out de 2019 - Fev de 2021 · 1 ano 5 meses",
     description: "Suporte técnico e assistência em infraestrutura de TI",
     technologies: []
   },
