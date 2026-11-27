@@ -2,77 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
-}
+:root { color-scheme: dark; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #0f172a;
-  color: #f8fafc;
+  @apply bg-ink-950 font-sans text-slate-300 antialiased;
 }
 
-/* Gradient text utilities */
-.text-gradient {
-  @apply bg-gradient-to-r from-blue-400 to-violet-500 bg-clip-text text-transparent;
+::selection { @apply bg-accent-400/30 text-white; }
+
+:focus-visible { @apply outline-none ring-2 ring-accent-400 ring-offset-2 ring-offset-ink-950 rounded; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { @apply bg-ink-950; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-ink-600; }
+::-webkit-scrollbar-thumb:hover { @apply bg-accent-600; }
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .section { @apply py-24 md:py-32; }
+  .card { @apply rounded-2xl border border-white/[0.06] bg-ink-850/70 backdrop-blur-sm; }
+  .chip { @apply inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs font-medium text-slate-300; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200; }
+  .btn-primary { @apply btn bg-accent-400 text-ink-950 hover:bg-accent-300 hover:-translate-y-0.5 shadow-[0_8px_30px_-8px_rgba(61,220,132,0.55)]; }
+  .btn-ghost { @apply btn border border-white/10 text-slate-200 hover:border-white/25 hover:bg-white/[0.04]; }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+/* Fundo: grade sutil que some para baixo */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
 }
 
-::-webkit-scrollbar-track {
-  background: #1e293b;
+/* Revelar ao rolar (ver components/Reveal.tsx) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Brilho que segue o mouse nos cards (--x/--y definidos em JS) */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(61,220,132,0.10), transparent 45%);
 }
+.spotlight:hover::before { opacity: 1; }
 
-::-webkit-scrollbar-thumb {
-  background: #3b82f6;
-  border-radius: 5px;
-}
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+.animate-float { animation: float 6s ease-in-out infinite; }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
-}
+@keyframes blink { 50% { opacity: 0 } }
+.caret { animation: blink 1s step-end infinite; }
 
-/* Animation utilities */
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.6s ease-out;
-}
-
-
-@layer utilities {
-  .animate-fade-in {
-    @apply opacity-0 animate-[fadeIn_0.8s_ease-in-out_forwards];
-  }
-
-  @keyframes fadeIn {
-    to {
-      opacity: 1;
-    }
-  }
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 3s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-float, .caret, .animate-ping { animation: none; }
 }

@@ -1,68 +1,84 @@
-import React from 'react';
-import { Linkedin } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUp, ArrowUpRight, Github, Linkedin } from 'lucide-react';
+import { profile } from '../data';
+import { DiscordIcon, Reveal } from './ui';
 
-const Contact: React.FC = () => {
+const channels = [
+  { label: 'LinkedIn', hint: 'Melhor canal para vagas', href: profile.links.linkedin, Icon: Linkedin },
+  { label: 'GitHub', hint: 'Código dos projetos', href: profile.links.github, Icon: Github },
+  { label: 'Discord', hint: 'Bate-papo rápido', href: profile.links.discord, Icon: DiscordIcon },
+];
+
+export function Contact() {
   return (
-    <section id="contact" className="py-20 bg-slate-900">
-      <div className="container mx-auto px-4 md:px-6">
-        <h2 className="text-3xl font-bold mb-2 relative inline-block">
-          <span className="bg-gradient-to-r from-blue-400 to-violet-500 bg-clip-text text-transparent">
-            Contato
-          </span>
-          <span className="absolute bottom-0 left-0 w-1/2 h-1 bg-gradient-to-r from-blue-400 to-violet-500"></span>
-        </h2>
+    <section id="contato" className="section">
+      <div className="container-page">
+        <Reveal>
+          <div className="card relative overflow-hidden p-8 md:p-14">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-400/15 blur-3xl" aria-hidden="true" />
+            <p className="mb-3 font-mono text-sm text-accent-400">
+              <span className="text-slate-500">05.</span> contato
+            </p>
+            <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-white md:text-5xl">
+              Procurando um dev Android? <span className="text-accent-400">Vamos conversar.</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-lg text-slate-400">
+              Estou aberto a oportunidades presenciais, híbridas ou remotas. Me chama no canal que preferir.
+            </p>
 
-        <p className="text-gray-400 mb-12 max-w-2xl">
-          Interessado em trabalhar juntos ou tem alguma pergunta? Entre em contato!
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-slate-800/80 rounded-lg p-6 border border-slate-700/50 hover:border-blue-500/30 transition-all">
-            <div className="flex items-center space-x-4 mb-4">
-              <div className="bg-blue-500/20 p-3 rounded-lg">
-                <Linkedin className="w-6 h-6 text-blue-400" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white">LinkedIn</h3>
-                <p className="text-gray-400">Conecte-se profissionalmente</p>
-              </div>
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {channels.map(({ label, hint, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-xl border border-white/[0.08] bg-ink-900/70 p-4 transition hover:-translate-y-0.5 hover:border-accent-400/40"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-lg bg-white/[0.04] text-slate-300 transition group-hover:bg-accent-400 group-hover:text-ink-950">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block font-semibold text-white">{label}</span>
+                    <span className="block text-sm text-slate-500">{hint}</span>
+                  </span>
+                  <ArrowUpRight size={18} className="text-slate-500 transition group-hover:text-accent-400" />
+                </a>
+              ))}
             </div>
-            <a
-              href="https://www.linkedin.com/in/fabriciozamora/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full px-4 py-2 bg-blue-500/10 text-blue-400 rounded-lg hover:bg-blue-500/20 transition-colors"
-            >
-              Visualizar Perfil
-            </a>
           </div>
-
-          <div className="bg-slate-800/80 rounded-lg p-6 border border-slate-700/50 hover:border-violet-500/30 transition-all">
-            <div className="flex items-center space-x-4 mb-4">
-              <div className="bg-violet-500/20 p-3 rounded-lg">
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-violet-400 bi bi-discord" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white">Discord</h3>
-                <p className="text-gray-400">Vamos conversar!</p>
-              </div>
-            </div>
-            <a
-              href="https://discord.com/users/246904837508169728"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full px-4 py-2 bg-violet-500/10 text-violet-400 rounded-lg hover:bg-violet-500/20 transition-colors"
-            >
-              Conectar no Discord
-            </a>
-          </div>
-
-        </div>
+        </Reveal>
       </div>
     </section>
   );
-};
+}
 
-export default Contact;
+export function Footer() {
+  const [showTop, setShowTop] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShowTop(scrollY > 800);
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <footer className="border-t border-white/[0.06] py-10">
+      <div className="container-page flex flex-col items-center justify-between gap-4 text-sm text-slate-500 md:flex-row">
+        <p>
+          © {new Date().getFullYear()} {profile.name} · {profile.tagline}
+        </p>
+        <p className="font-mono text-xs">Feito com React, TypeScript e Tailwind</p>
+      </div>
+
+      <a
+        href="#inicio"
+        aria-label="Voltar ao topo"
+        className={`fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-850/90 text-slate-300 shadow-xl backdrop-blur transition hover:border-accent-400/50 hover:text-accent-400 ${
+          showTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+        }`}
+      >
+        <ArrowUp size={18} />
+      </a>
+    </footer>
+  );
+}

@@ -1,57 +1,46 @@
-import React from 'react';
+import { GraduationCap } from 'lucide-react';
+import { about } from '../data';
+import { Reveal, SectionHeading, spotlight } from './ui';
 
-const About: React.FC = () => {
+export default function About() {
   return (
-    <section id="about" className="py-20 bg-slate-900">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row items-center gap-12">
-          <div className="w-full md:w-1/2">
-            <h2 className="text-3xl font-bold mb-2 relative inline-block">
-              <span className="mt-10 bg-gradient-to-r from-blue-400 to-violet-500 bg-clip-text text-transparent">
-                Sobre mim
+    <section id="sobre" className="section">
+      <div className="container-page">
+        <SectionHeading index="01" eyebrow="sobre mim" title="Engenharia pragmática para apps que não podem parar." />
+
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <Reveal className="space-y-5 text-lg leading-relaxed text-slate-400">
+            {about.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p className="text-base text-slate-500">🎮 {about.funFact}</p>
+
+            <div className="card mt-8 flex items-start gap-4 p-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-400/10 text-accent-400">
+                <GraduationCap size={22} />
               </span>
-              <span className="absolute bottom-0 mb left-0 w-1/2 h-1 bg-gradient-to-r from-blue-400 to-violet-500"></span>
-            </h2>
-
-            <p className="text-gray-300 mt-6 leading-relaxed">
-              Desenvolvedor Android Júnior com foco em desenvolvimento nativo, utilizando Kotlin,
-              Jetpack Compose e arquiteturas escaláveis como MVVM e Clean Architecture.
-              Familiaridade com controle de versionamento usando Git e Git Flow.
-              Comprometido com boas práticas, código limpo e aprendizado contínuo.
-            </p>
-
-            <p className="mt-4 text-slate-500 italic text-sm">
-              🎮 Curiosidade: também desenvolvo plugins para Minecraft por diversão!
-            </p>
-
-            <div className="mt-8">
-              <h3 className="text-xl font-semibold text-gray-200 mb-3">Principais habilidades</h3>
-              <div className="flex flex-wrap gap-3">
-                <span className="px-4 py-2 bg-violet-500/20 text-violet-400 rounded-full">Kotlin</span>
-                <span className="px-4 py-2 bg-blue-500/20 text-blue-400 rounded-full">Java</span>
-                <span className="px-4 py-2 bg-gray-700/50 text-gray-300 rounded-full">Git</span>
-                <span className="px-4 py-2 bg-gray-700/50 text-gray-300 rounded-full">Android SDK</span>
+              <div>
+                <p className="font-semibold text-white">{about.education.course}</p>
+                <p className="text-sm text-slate-400">
+                  {about.education.school} · {about.education.period}
+                </p>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="w-full md:w-1/2 flex justify-end items-end">
-            <div className="relative w-150 h-150 rounded-full p-[5px] shadow-lg hover:shadow-blue-500/40 transition-all duration-500 hover:scale-105">
-              <div className="absolute inset-0 rounded-full animate-spin-slow bg-gradient-to-r from-blue-500 via-pink-500 to-violet-600 blur-sm" />
-              <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-slate-900 z-10">
-                <img
-                  src="https://avatars.githubusercontent.com/u/16473920?s=400&u=af33c9841b008af43d01d1beaa1fafb02820f5db&v=4"
-                  alt="Fabricio Zamora"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {about.pillars.map((p, i) => (
+              <Reveal key={p.title} delay={i * 80}>
+                <article onMouseMove={spotlight} className="card spotlight h-full p-6 transition hover:border-white/[0.12]">
+                  <p className="mb-4 font-mono text-xs text-accent-400">0{i + 1}</p>
+                  <h3 className="mb-2 font-semibold text-white">{p.title}</h3>
+                  <p className="text-sm leading-relaxed text-slate-400">{p.text}</p>
+                </article>
+              </Reveal>
+            ))}
           </div>
-
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}
