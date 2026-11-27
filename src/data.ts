@@ -23,9 +23,9 @@ export const profile = {
 };
 
 export const highlights = [
-  { value: '5+', label: 'anos com Android' },
-  { value: '4', label: 'anos em app B2B de missão crítica' },
-  { value: '14→16', label: 'migrações de versão do Android' },
+  { value: '5+ anos', label: 'desenvolvendo apps Android nativos' },
+  { value: 'B2B', label: 'app de missão crítica usado em campo por grandes empresas' },
+  { value: 'Android 14 → 16', label: 'migrações de SDK conduzidas' },
 ];
 
 export const about = {
