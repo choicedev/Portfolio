@@ -13,7 +13,7 @@ export const profile = {
   pitch:
     'Construo e evoluo aplicativos Android corporativos (B2B) de missão crítica, com foco em estabilidade, boa arquitetura e código sustentável.',
   available: true,
-  avatar: '/avatar.jpg', // foto do LinkedIn, recortada sem a moldura #OpenToWork
+  avatar: '/avatar.jpg', // cópia da foto do LinkedIn: trocou lá, troque este arquivo também
   url: 'https://portfolio-choice.vercel.app/',
   links: {
     github: 'https://github.com/choicedev/',
