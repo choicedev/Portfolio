@@ -3,8 +3,11 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Architecture from './components/Architecture';
 import Skills from './components/Skills';
 import { Contact, Footer } from './components/Contact';
+import RecruiterMode from './components/RecruiterMode';
+import PhonePreview from './components/PhonePreview';
 
 export default function App() {
   return (
@@ -18,10 +21,13 @@ export default function App() {
         <About />
         <Experience />
         <Projects />
+        <Architecture />
         <Skills />
         <Contact />
       </main>
       <Footer />
+      <RecruiterMode />
+      <PhonePreview />
     </>
   );
 }

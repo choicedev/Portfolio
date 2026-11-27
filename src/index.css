@@ -56,8 +56,18 @@ body {
 @keyframes blink { 50% { opacity: 0 } }
 .caret { animation: blink 1s step-end infinite; }
 
+/* Diálogos (resumo e celular) e cartão de visita */
+@keyframes pop-in { from { opacity: 0; transform: translateY(16px) scale(.96) } }
+@keyframes phone-in { from { opacity: 0; transform: translateY(60px) rotate(-4deg) scale(.9) } }
+@keyframes fade-in { from { opacity: 0 } }
+.resumo[open], .card-flip { animation: pop-in .35s cubic-bezier(.2,.8,.2,1); }
+.phone-dialog[open] .phone { animation: phone-in .5s cubic-bezier(.2,.8,.2,1); }
+dialog[open]::backdrop { animation: fade-in .3s ease; }
+dialog:focus-visible { box-shadow: none; outline: none; }
+.arq-code { animation: fade-in .25s ease; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .animate-float, .caret, .animate-ping { animation: none; }
+  .animate-float, .caret, .animate-ping, .resumo[open], .card-flip, .phone-dialog[open] .phone, .arq-code { animation: none; }
 }

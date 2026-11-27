@@ -1,4 +1,4 @@
-import { Experience, Project, SkillGroup } from './types';
+import { ArchLayer, Experience, GitCommit, Project, SkillGroup } from './types';
 
 // Todo o conteúdo do site fica aqui. Fonte: LinkedIn + GitHub (nov/2026).
 // Backup do conteúdo original: ../Portfolio-backup-20261127/DADOS-PESSOAIS.md
@@ -147,6 +147,140 @@ export const projects: Project[] = [
     techStack: ['Kotlin', 'MVVM', 'Hilt', 'Room'],
     link: 'https://github.com/choicedev/Notes-Application',
   },
+];
+
+// Resumo do "Modo recrutador"
+export const recruiterSummary = {
+  experience: '5+ anos com Android (4 anos em app B2B de missão crítica)',
+  stack: ['Kotlin', 'Java', 'Jetpack Compose', 'MVVM', 'Clean Architecture', 'Hilt', 'Room', 'Retrofit', 'Coroutines/Flow', 'JUnit'],
+  highlights: [
+    'Migrou telas XML legadas para Jetpack Compose',
+    'Conduziu a atualização do app para Android 14, 15 e 16',
+    'Testes unitários, análise de crashes e PL/SQL para integridade de dados',
+  ],
+  education: 'Tecnólogo em ADS · Universidade Metodista de São Paulo',
+};
+
+// Trechos reais do WakeUp Planner (github.com/choicedev/ApplicationAlarm), resumidos com "// ..."
+export const architecture: ArchLayer[] = [
+  {
+    name: 'UI',
+    tech: 'Jetpack Compose',
+    file: 'presentation/feature/home/HomeScreen.kt',
+    role: 'Observa o estado e só desenha. Ações do usuário viram eventos para o ViewModel.',
+    code: `@Composable
+fun HomeScreen(
+    modifier: Modifier,
+    navController: NavHostController,
+    viewModel: HomeViewModel = hiltViewModel()
+) {
+    val state by viewModel.state.collectAsState()
+    // ...
+    LazyColumn {
+        items(state.listAlarms, key = { it.id!! }) { alarm ->
+            AlarmCardItem(
+                alarm = alarm,
+                onCheckedChange = {
+                    viewModel.onEvent(HomeUiEvent.UpdateAlarm(alarm.id!!, it))
+                }
+            )
+        }
+    }
+}`,
+  },
+  {
+    name: 'ViewModel',
+    tech: 'Hilt · StateFlow',
+    file: 'presentation/feature/home/HomeViewModel.kt',
+    role: 'Recebe eventos, chama os casos de uso e expõe um único UiState imutável.',
+    code: `@HiltViewModel
+class HomeViewModel @Inject constructor(
+    private val alarmUseCase: AlarmUseCase
+) : BaseViewModel<HomeUiState, HomeUiEvent>(HomeUiState()) {
+
+    private suspend fun getAllAlarms() {
+        alarmUseCase.listAlarmUseCase(Unit)
+            .onEach { result ->
+                result.map { alarms ->
+                    _state.update {
+                        it.copy(listAlarms = alarms, isLoading = false)
+                    }
+                }
+            }.launchIn(viewModelScope)
+    }
+}`,
+  },
+  {
+    name: 'UseCase',
+    tech: 'Domínio puro',
+    file: 'domain/usecase/ListAlarmUseCase.kt',
+    role: 'Uma regra de negócio por classe, sem dependência de Android.',
+    code: `class ListAlarmUseCase constructor(
+    private val repository: AlarmRepository
+): UseCase<Unit, List<Alarm>> {
+
+    override suspend operator fun invoke(input: Unit): Flow<IResult<List<Alarm>>> {
+        return repository.getAlarms()
+    }
+}`,
+  },
+  {
+    name: 'Repository',
+    tech: 'Coroutines · Flow',
+    file: 'data/repository/AlarmRepositoryImpl.kt',
+    role: 'Implementa o contrato do domínio, mapeia entidade ↔ modelo e roda em Dispatchers.IO.',
+    code: `class AlarmRepositoryImpl @Inject constructor(
+    private val dao: AlarmDao,
+    private val alarmScheduler: AlarmScheduler
+) : AlarmRepository {
+
+    override suspend fun getAlarms(): Flow<IResult<List<Alarm>>> {
+        return flow {
+            dao.getAlarms()
+                .map { alarms -> alarms.map { it.toDomain() } }
+                .catch { emit(failed(it)) }
+                .collect { emit(success(it)) }
+        }.flowOn(Dispatchers.IO)
+    }
+    // ...
+}`,
+  },
+  {
+    name: 'Room',
+    tech: 'SQLite',
+    file: 'data/dao/AlarmDao.kt',
+    role: 'Persistência local. A consulta devolve um Flow, então a tela atualiza sozinha.',
+    code: `@Dao
+interface AlarmDao : BaseDao<AlarmEntity> {
+
+    @Query("SELECT * FROM alarms ORDER BY hour, minute")
+    fun getAlarms(): Flow<List<AlarmEntity>>
+
+    @Query("SELECT * FROM alarms WHERE id = :alarmId")
+    suspend fun getAlarmById(alarmId: Long): AlarmEntity?
+
+    @Query("UPDATE alarms SET isActive = :isActive WHERE id = :alarmId")
+    suspend fun updateActiveAlarm(alarmId: Long, isActive: Boolean)
+}`,
+  },
+];
+
+// Linha do tempo em formato "git log --graph" (mais recente primeiro).
+// lane 0 = main, lane 1 = branch da experiência. experience = índice em `experiences`.
+export const gitLog: GitCommit[] = [
+  { hash: 'a7f3c21', kind: 'main', message: 'chore: aberto a novas oportunidades 🚀', refs: ['HEAD -> main'], date: 'nov 2026' },
+  { hash: 'e91b0d4', kind: 'merge', message: "Merge branch 'namoa-digital'", date: 'ago 2026', experience: 0 },
+  { hash: '5c2e8fa', kind: 'commit', message: 'build: suporte a Android 14, 15 e 16 (AGP/Gradle)', date: '' },
+  { hash: '3d71a9e', kind: 'commit', message: 'test: testes unitários com JUnit', date: '' },
+  { hash: 'b48f61c', kind: 'commit', message: 'refactor: migra telas XML para Jetpack Compose', date: '' },
+  { hash: '0fa2c37', kind: 'commit', message: 'feat: Clean Architecture + MVVM com Hilt', date: '' },
+  { hash: '7e6d215', kind: 'branch', message: 'feat: app B2B de inspeções e checklists', refs: ['namoa-digital'], date: 'jul 2022' },
+  { hash: 'c13f9b8', kind: 'merge', message: "Merge branch 'estagio-maxprocess'", date: 'jun 2022', experience: 1 },
+  { hash: '98ab4e0', kind: 'commit', message: 'fix: correção de bugs via Azure DevOps', date: '' },
+  { hash: '2b5d7c3', kind: 'commit', message: 'feat: integração com APIs REST', date: '' },
+  { hash: '6f0e1a2', kind: 'branch', message: 'feat: primeiras telas em Compose e XML', refs: ['estagio-maxprocess'], date: 'jun 2021' },
+  { hash: 'd4c8e57', kind: 'main', message: 'docs: começa Tecnólogo em ADS na Metodista', date: 'fev 2021' },
+  { hash: '1a9f3b6', kind: 'root', message: 'init: suporte e infraestrutura de TI', refs: ['sanit-engenharia'], date: 'out 2019', experience: 2 },
 ];
 
 export const skillGroups: SkillGroup[] = [

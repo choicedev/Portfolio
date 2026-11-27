@@ -17,7 +17,7 @@ export function Contact() {
           <div className="card relative overflow-hidden p-8 md:p-14">
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-400/15 blur-3xl" aria-hidden="true" />
             <p className="mb-3 font-mono text-sm text-accent-400">
-              <span className="text-slate-500">05.</span> contato
+              <span className="text-slate-500">06.</span> contato
             </p>
             <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-white md:text-5xl">
               Procurando um dev Android? <span className="text-accent-400">Vamos conversar.</span>

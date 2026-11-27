@@ -3,9 +3,9 @@ import { Reveal, SectionHeading, spotlight } from './ui';
 
 export default function Skills() {
   return (
-    <section id="habilidades" className="section bg-ink-900/50">
+    <section id="habilidades" className="section">
       <div className="container-page">
-        <SectionHeading index="04" eyebrow="habilidades" title="Stack do dia a dia" />
+        <SectionHeading index="05" eyebrow="habilidades" title="Stack do dia a dia" />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((g, i) => (

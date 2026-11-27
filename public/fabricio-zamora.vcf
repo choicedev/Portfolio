@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Zamora;Fabricio;;;
+FN:Fabricio Zamora
+NICKNAME:Choice
+TITLE:Desenvolvedor Android
+ADR;TYPE=HOME:;;;São Bernardo do Campo;SP;;Brasil
+URL:https://portfolio-choice.vercel.app/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/fabriciozamora/
+X-SOCIALPROFILE;TYPE=github:https://github.com/choicedev
+PHOTO;VALUE=URI:https://portfolio-choice.vercel.app/avatar.jpg
+NOTE:Desenvolvedor Android - Kotlin\, Java e Jetpack Compose. LinkedIn: https://www.linkedin.com/in/fabriciozamora/
+END:VCARD

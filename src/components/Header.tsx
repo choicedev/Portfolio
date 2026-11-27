@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { RecruiterButton } from './RecruiterMode';
 
 const nav = [
   { id: 'sobre', label: 'Sobre' },
   { id: 'experiencia', label: 'Experiência' },
   { id: 'projetos', label: 'Projetos' },
+  { id: 'arquitetura', label: 'Arquitetura' },
   { id: 'habilidades', label: 'Habilidades' },
   { id: 'contato', label: 'Contato' },
 ];
@@ -53,7 +55,7 @@ export default function Header() {
           </span>
         </a>
 
-        <nav aria-label="Principal" className="hidden md:block">
+        <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map(({ id, label }) => (
               <li key={id}>
@@ -71,13 +73,11 @@ export default function Header() {
           </ul>
         </nav>
 
-        <a href="#contato" className="btn-primary hidden !py-2 md:inline-flex">
-          Vamos conversar
-        </a>
+        <RecruiterButton className="btn-primary hidden !py-2 lg:inline-flex" />
 
         <button
           type="button"
-          className="rounded-lg p-2 text-slate-300 hover:bg-white/5 md:hidden"
+          className="rounded-lg p-2 text-slate-300 hover:bg-white/5 lg:hidden"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={open}
           aria-controls="menu-mobile"
@@ -88,7 +88,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="menu-mobile" aria-label="Principal" className="container-page pb-6 md:hidden">
+        <nav id="menu-mobile" aria-label="Principal" className="container-page pb-6 lg:hidden">
           <ul className="flex flex-col gap-1">
             {nav.map(({ id, label }) => (
               <li key={id}>
@@ -98,6 +98,9 @@ export default function Header() {
               </li>
             ))}
           </ul>
+          <div onClick={() => setOpen(false)} className="mt-3">
+            <RecruiterButton className="btn-primary w-full" />
+          </div>
         </nav>
       )}
 
